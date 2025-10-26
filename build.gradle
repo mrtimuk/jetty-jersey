@@ -1,0 +1,38 @@
+plugins {
+    id 'java'
+    id 'war'
+    id 'application'
+}
+
+group = 'com.example'
+version = '1.0-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.eclipse.jetty:jetty-server:12.0.12'
+    implementation 'org.eclipse.jetty:jetty-servlet:12.0.12'
+    implementation 'org.eclipse.jetty:jetty-servlets:12.0.12'
+    implementation 'org.glassfish.jersey.core:jersey-server:3.1.10'
+    implementation 'org.glassfish.jersey.containers:jersey-container-servlet:3.1.10'
+    implementation 'org.glassfish.jersey.media:jersey-media-json-jackson:3.1.10'
+    implementation 'org.glassfish.jersey.inject:jersey-hk2:3.1.10'
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+}
+
+application {
+    mainClass = 'com.example.Main'
+}
+
+test {
+    useJUnitPlatform()
+}
